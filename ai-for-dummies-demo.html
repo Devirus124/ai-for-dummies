@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="AI For Dummies — a friendly 3D interactive guide to artificial intelligence for business, work, ethics and government.">
+<link rel="icon" href="data:,">
+<title>AI For Dummies — Learn AI Without the Headache</title>
+<style>
+:root{
+  --bg:#f4f1ea; --bg2:#ece6da; --panel:rgba(255,255,255,.78); --panel-solid:#fffdf8;
+  --ink:#171221; --muted:#5d5568; --line:rgba(23,18,33,.14);
+  --brand:#c81e4a; --brand-dark:#9c1238; --amber:#f5a400; --teal:#0d9488; --violet:#6d4bd8;
+  --shadow:0 24px 60px rgba(60,30,60,.16); --radius:22px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0e1a; --bg2:#11162a; --panel:rgba(24,29,52,.72); --panel-solid:#161c33;
+    --ink:#f4f1ea; --muted:#a9a3bb; --line:rgba(255,255,255,.14);
+    --brand:#ff4d7e; --brand-dark:#c81e4a; --amber:#ffb020; --teal:#2dd4bf; --violet:#a78bfa;
+    --shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(200,30,74,.20), transparent 60%),
+    radial-gradient(800px 500px at -10% 30%, rgba(13,148,136,.16), transparent 60%),
+    radial-gradient(700px 500px at 110% 70%, rgba(245,164,0,.14), transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:850}
+.lede{color:var(--muted);font-size:1.08rem;line-height:1.65;max-width:62ch}
+section{padding:64px 20px 8px}
+.eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--brand);margin-bottom:12px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px}
+.brandmark{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.brandmark svg{flex:none}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:650;font-size:.92rem;padding:10px 12px;border-radius:999px}
+.nav-links a:hover{color:var(--ink);background:var(--panel)}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:.98rem;
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;
+  box-shadow:0 12px 28px rgba(200,30,74,.35);transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(200,30,74,.42)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:9px 16px;font-size:.9rem}
+
+/* hero */
+.hero{padding:56px 20px 24px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,7vw,5.2rem);font-weight:900}
+.hero h1 .hl{color:var(--brand);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;
+  background:var(--amber);opacity:.55;border-radius:99px;z-index:-1}
+.hero .lede{margin:22px 0 28px;font-size:1.16rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px}
+.stat b{display:block;font-size:1.7rem;font-weight:900}
+.stat span{color:var(--muted);font-size:.88rem;font-weight:650}
+.stage{perspective:1100px}
+.orb-card{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(160deg,#141a33,#241031 55%,#3d0f26);box-shadow:var(--shadow);
+  transform-style:preserve-3d;will-change:transform;min-height:440px}
+.orb-card canvas{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;z-index:2;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  color:#fff;border-radius:16px;padding:10px 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:.85rem;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+.chip small{display:block;font-weight:600;opacity:.75;font-size:.74rem}
+.chip.c1{top:22px;left:20px}
+.chip.c2{top:110px;right:18px;animation-delay:-2s}
+.chip.c3{bottom:96px;left:24px;animation-delay:-4s}
+.chip.c4{bottom:22px;right:22px;animation-delay:-1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.orb-caption{position:absolute;z-index:2;left:20px;bottom:20px;color:#fff;max-width:60%}
+.orb-caption b{font-size:1.05rem}
+.orb-caption p{margin:4px 0 0;font-size:.85rem;opacity:.8;line-height:1.45}
+
+/* path */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease}
+.step:hover{transform:translateY(-6px) rotateX(3deg);box-shadow:var(--shadow)}
+.step .num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--violet));margin-bottom:14px;transform:translateZ(30px)}
+.step:nth-child(2) .num{background:linear-gradient(135deg,var(--amber),#e4572e)}
+.step:nth-child(3) .num{background:linear-gradient(135deg,var(--teal),#2563eb)}
+.step:nth-child(4) .num{background:linear-gradient(135deg,var(--violet),var(--brand))}
+.step h3{font-size:1.12rem;margin-bottom:8px}
+.step p{color:var(--muted);line-height:1.55;margin:0;font-size:.95rem}
+
+/* filters + cards */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}
+.filters button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 18px;font-weight:750}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.progress-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;color:var(--muted);font-weight:650}
+.bar{flex:1;min-width:160px;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--brand));transition:width .5s ease}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform-style:preserve-3d;
+  transition:transform .22s ease,box-shadow .22s ease;display:flex;flex-direction:column;gap:10px;width:100%}
+.card:hover{transform:translateY(-6px) rotateX(2.5deg) rotateY(-2deg);box-shadow:var(--shadow)}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
+.tag.biz{background:color-mix(in srgb,var(--amber) 20%,transparent);color:#9a6a00}
+.tag.work{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.tag.ethics{background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet)}
+@media (prefers-color-scheme:dark){.tag.biz{color:var(--amber)}}
+.card h3{font-size:1.18rem}
+.card p{color:var(--muted);line-height:1.55;margin:0;font-size:.95rem;flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:750;color:var(--muted)}
+.card .done{color:var(--teal)}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(10,6,20,.62);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.sheet{background:var(--panel-solid);color:var(--ink);width:min(760px,100%);max-height:92vh;overflow:auto;
+  border-radius:26px 26px 0 0;padding:30px;box-shadow:var(--shadow);animation:rise .3s ease}
+@media(min-width:720px){.overlay{align-items:center;padding:24px}.sheet{border-radius:26px}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:1.7rem;margin:12px 0 10px}
+.sheet p{line-height:1.65;color:var(--muted)}
+.sheet ul{line-height:1.7;padding-left:20px}
+.try{background:color-mix(in srgb,var(--amber) 14%,transparent);border:1px dashed var(--amber);
+  border-radius:16px;padding:16px 18px;margin:18px 0;line-height:1.6}
+.try b{color:#9a6a00}
+@media (prefers-color-scheme:dark){.try b{color:var(--amber)}}
+.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+/* quiz */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:30px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.quiz-q{font-size:1.35rem;font-weight:800;line-height:1.4;margin:14px 0 20px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--panel-solid);border-radius:16px;
+  padding:15px 18px;font-weight:650;line-height:1.45;transition:transform .15s ease,border-color .15s ease}
+.opts button:hover{transform:translateX(4px);border-color:var(--brand)}
+.opts button.right{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent)}
+.opts button.wrong{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.feedback{margin-top:16px;line-height:1.6;font-weight:650;min-height:1.6em}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:750}
+
+/* tools */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:750;font-size:.9rem;margin-bottom:6px}
+.field select,.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:14px;
+  background:var(--panel-solid);padding:12px 14px;min-height:44px}
+.output{background:#141a33;color:#f4f1ea;border-radius:16px;padding:18px;line-height:1.65;white-space:pre-wrap;
+  font-size:.95rem;min-height:120px;margin:16px 0}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow:auto;margin:16px 0;padding-right:4px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;line-height:1.55;font-size:.95rem}
+.msg.bot{background:var(--panel-solid);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.me{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.ask-row{display:flex;gap:8px}
+.ask-row input{flex:1;border:1px solid var(--line);border-radius:999px;background:var(--panel-solid);padding:12px 18px;min-height:46px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:650;font-size:.87rem}
+
+/* glossary */
+.search{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--panel-solid);
+  padding:14px 22px;font-size:1rem;margin:24px 0 18px;min-height:50px}
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.term b{font-size:1.02rem}
+.term p{color:var(--muted);line-height:1.55;margin:6px 0 0;font-size:.93rem}
+
+/* checklist */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.check{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;line-height:1.55}
+.check .tick{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;
+  background:linear-gradient(135deg,var(--teal),#2563eb)}
+.check b{display:block;margin-bottom:3px}
+.check span{color:var(--muted);font-size:.94rem}
+
+footer{margin-top:80px;border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);line-height:1.65}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr}
+  .path{grid-template-columns:1fr 1fr}
+  .grid,.gloss{grid-template-columns:1fr 1fr}
+  .two,.checks{grid-template-columns:1fr}
+  .orb-card{min-height:380px}
+}
+@media(max-width:580px){
+  .path,.grid,.gloss{grid-template-columns:1fr}
+  section{padding-top:48px}
+  .panel{padding:22px}
+  .sheet{padding:22px}
+  .chip.c2{top:96px}
+  .orb-caption{max-width:78%}
+  .nav-links a{padding:9px 8px;font-size:.86rem}
+}
+/* overflow guards */
+.two>*,.grid>*,.gloss>*,.path>*,.checks>*{min-width:0}
+.panel{min-width:0;overflow:hidden}
+.ask-row input{min-width:0}
+.field select,.field input{max-width:100%}
+.output{overflow-wrap:anywhere}
+img,canvas,video{max-width:100%}
+
+/* watch & listen player */
+.player{display:none;width:100%;margin:18px 0;border-radius:20px;overflow:hidden;position:relative;
+  background:linear-gradient(150deg,#141a33,#3d0f26 70%);color:#fff;aspect-ratio:16/9;min-height:340px}
+.player.on{display:block}
+.player .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75;animation:drift 9s ease-in-out infinite}
+.player .orb.a{width:180px;height:180px;left:-40px;top:-60px;background:radial-gradient(circle at 35% 35%,#ff7aa2,#c81e4a)}
+.player .orb.b{width:130px;height:130px;right:-30px;bottom:-40px;background:radial-gradient(circle at 35% 35%,#ffd166,#f5a400);animation-delay:-3s}
+.player .orb.c{width:90px;height:90px;right:18%;top:-30px;background:radial-gradient(circle at 35% 35%,#5eead4,#0d9488);animation-delay:-6s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(26px,20px) scale(1.12)}}
+.player .scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:24px 26px 58px;z-index:2;overflow:auto}
+.player .scene small{font-weight:850;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;color:#ffb020;margin-bottom:10px}
+.player .scene p{color:#fff;font-size:clamp(1.15rem,3.4vw,1.7rem);font-weight:800;line-height:1.35;margin:0;max-width:26ch}
+.player .scene .sub{font-size:.92rem;font-weight:600;opacity:.85;margin-top:10px;max-width:52ch;line-height:1.55}
+.player .controls{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.player .controls button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;
+  border-radius:999px;padding:8px 16px;font-weight:800;min-height:38px}
+.player .track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.player .track i{display:block;height:100%;width:0;background:#ffb020;border-radius:99px;transition:width .4s ease}
+.player .count{font-size:.82rem;font-weight:750;opacity:.9;white-space:nowrap}
+.fade-in{animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brandmark" href="#top" aria-label="AI For Dummies home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#c81e4a"/><circle cx="14" cy="15" r="3" fill="#fff"/><circle cx="27" cy="13" r="2.4" fill="#ffb020"/><circle cx="25" cy="27" r="3" fill="#fff"/><circle cx="12" cy="27" r="2.2" fill="#2dd4bf"/><path d="M14 15 27 13 25 27 12 27 14 15M14 15l11 12" stroke="#fff" stroke-width="1.6" fill="none" opacity=".85"/></svg>
+      AI For Dummies
+    </a>
+    <div class="nav-links">
+      <a href="#lessons">Lessons</a>
+      <a href="#cases">Real cases</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#tools">Tools</a>
+      <a href="#glossary">Glossary</a>
+    </div>
+    <button class="btn small" id="downloadBtn" type="button">Download this site</button>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">No jargon. No maths degree. No fear.</p>
+      <h1>AI, explained like a <span class="hl">friend</span> would.</h1>
+      <p class="lede">Start from absolute zero and climb to the complex stuff — how AI works, how to use it in business and at work, and how ethics and government keep it honest. Real cases, plain English, hands-on practice.</p>
+      <div class="hero-cta">
+        <a href="#lessons"><button class="btn" type="button">Start Lesson 1</button></a>
+        <a href="#quiz"><button class="btn ghost" type="button">Test yourself</button></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>18</b><span>bite-size lessons</span></div>
+        <div class="stat"><b>12</b><span>real-world cases</span></div>
+        <div class="stat"><b>10</b><span>quiz questions</span></div>
+        <div class="stat"><b>24</b><span>glossary terms</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="orb-card" id="orbCard" aria-label="Interactive 3D neural network — move your pointer or finger over it">
+        <canvas id="net" aria-hidden="true"></canvas>
+        <div class="chip c1">Chatbots<small>talk, write, summarise</small></div>
+        <div class="chip c2">Business AI<small>sell, serve, save time</small></div>
+        <div class="chip c3">Ethics<small>fair, safe, accountable</small></div>
+        <div class="chip c4">Government<small>rules that protect you</small></div>
+        <div class="orb-caption">
+          <b>This is a neural network.</b>
+          <p>Thousands of tiny decision-makers, connected. Move over it — it follows you, just like AI learns from you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" aria-labelledby="path-h">
+  <p class="eyebrow">Your learning path</p>
+  <h2 id="path-h">Four climbs, one mountain</h2>
+  <div class="path">
+    <div class="step"><div class="num">1</div><h3>Beginner basics</h3><p>What AI actually is, how machines learn, and why chatbots sometimes confidently lie.</p></div>
+    <div class="step"><div class="num">2</div><h3>Business &amp; work</h3><p>Use AI to write, sell, serve customers and automate the boring parts of your job.</p></div>
+    <div class="step"><div class="num">3</div><h3>Ethics &amp; government</h3><p>Bias, privacy, deepfakes and the laws — from Nigeria's NDPA to the EU AI Act.</p></div>
+    <div class="step"><div class="num">4</div><h3>Go complex</h3><p>Agents, RAG, fine-tuning and the future — explained without a computer science degree.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="lessons" aria-labelledby="lessons-h">
+  <p class="eyebrow">18 lessons</p>
+  <h2 id="lessons-h">Pick a lesson, any lesson</h2>
+  <p class="lede">Each lesson takes about three minutes: the idea in plain English, the key points, and one thing to try yourself. Tap a card to open it — then watch it as an animated video lesson or listen to it read aloud, free on your device.</p>
+  <div class="filters" id="lessonFilters" role="group" aria-label="Filter lessons"></div>
+  <div class="progress-line">
+    <span id="progressText">0 of 18 lessons completed</span>
+    <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+  </div>
+  <div class="grid" id="lessonGrid"></div>
+</section>
+
+<section class="wrap" id="cases" aria-labelledby="cases-h">
+  <p class="eyebrow">True stories</p>
+  <h2 id="cases-h">Real cases: triumphs &amp; train wrecks</h2>
+  <p class="lede">AI has made companies rich and made headlines for all the wrong reasons. These twelve real cases teach more than any textbook.</p>
+  <div class="filters" id="caseFilters" role="group" aria-label="Filter cases"></div>
+  <div class="grid" id="caseGrid"></div>
+</section>
+
+<section class="wrap" id="quiz" aria-labelledby="quiz-h">
+  <p class="eyebrow">Check your brain</p>
+  <h2 id="quiz-h">The 10-question AI quiz</h2>
+  <p class="lede">No grades, no shame. Every answer comes with the explanation, so you learn either way.</p>
+  <div class="panel" style="margin-top:26px">
+    <div class="quiz-top"><span id="quizCount">Question 1 of 10</span><span id="quizScore">Score: 0</span></div>
+    <div class="bar" style="margin-top:12px" aria-hidden="true"><i id="quizBar"></i></div>
+    <p class="quiz-q" id="quizQ"></p>
+    <div class="opts" id="quizOpts"></div>
+    <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+    <button class="btn" id="quizNext" type="button" hidden>Next question</button>
+    <button class="btn ghost" id="quizRestart" type="button" hidden>Play again</button>
+  </div>
+</section>
+
+<section class="wrap" id="tools" aria-labelledby="tools-h">
+  <p class="eyebrow">Hands on</p>
+  <h2 id="tools-h">Two tools to play with</h2>
+  <div class="two">
+    <div class="panel">
+      <h3 style="font-size:1.4rem">Prompt builder</h3>
+      <p class="lede" style="font-size:.98rem">A good prompt is a good brief. Build one, copy it, paste it into any AI chatbot.</p>
+      <div class="field"><label for="pbGoal">I want the AI to…</label>
+        <select id="pbGoal">
+          <option>write a social media post</option>
+          <option>write a business plan outline</option>
+          <option>draft a professional email</option>
+          <option>create a marketing advert</option>
+          <option>explain a difficult topic simply</option>
+          <option>write a product description</option>
+        </select></div>
+      <div class="field"><label for="pbTopic">About…</label>
+        <input id="pbTopic" type="text" placeholder="e.g. my handmade soap business in Benin City"></div>
+      <div class="field"><label for="pbAudience">For this audience…</label>
+        <select id="pbAudience">
+          <option>busy small-business owners</option>
+          <option>young Nigerians on social media</option>
+          <option>corporate executives</option>
+          <option>students and beginners</option>
+          <option>parents and families</option>
+        </select></div>
+      <div class="field"><label for="pbTone">In this tone…</label>
+        <select id="pbTone">
+          <option>friendly and encouraging</option>
+          <option>professional and confident</option>
+          <option>funny and energetic</option>
+          <option>warm and trustworthy</option>
+        </select></div>
+      <div class="output" id="pbOutput" aria-live="polite"></div>
+      <button class="btn" id="pbCopy" type="button">Copy my prompt</button>
+      <span id="pbCopied" style="margin-left:10px;font-weight:700;color:var(--teal)"></span>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1.4rem">Ask the tutor</h3>
+      <p class="lede" style="font-size:.98rem">A simple practice tutor that answers common beginner questions in plain English.</p>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="ask-row" id="askForm">
+        <input id="askInput" type="text" placeholder="Ask about AI…" aria-label="Ask the tutor a question" autocomplete="off">
+        <button class="btn" type="submit">Ask</button>
+      </form>
+      <div class="quick" id="quickAsks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="safe-h">
+  <p class="eyebrow">Ethics &amp; government</p>
+  <h2 id="safe-h">The responsible AI checklist</h2>
+  <p class="lede">Whether you run a shop, an office or a ministry, these six questions keep AI on the right side of people — and the law.</p>
+  <div class="checks">
+    <div class="check"><div class="tick">✓</div><div><b>Is a human still in charge?</b><span>AI advises, people decide — especially for money, health, jobs and justice.</span></div></div>
+    <div class="check"><div class="tick">✓</div><div><b>Whose data is it?</b><span>Collect only what you need, get consent, and protect it. In Nigeria, the NDPA 2023 makes this law.</span></div></div>
+    <div class="check"><div class="tick">✓</div><div><b>Could it be unfair?</b><span>Test AI on different ages, genders, accents and regions before it judges real people.</span></div></div>
+    <div class="check"><div class="tick">✓</div><div><b>Can you explain the decision?</b><span>If nobody can say why the AI said no, nobody should act on that no.</span></div></div>
+    <div class="check"><div class="tick">✓</div><div><b>Did you label the AI?</b><span>Tell people when they are talking to a machine or seeing AI-made content.</span></div></div>
+    <div class="check"><div class="tick">✓</div><div><b>What if it goes wrong?</b><span>Have a complaint path, a kill switch, and a named human who owns the outcome.</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="glossary" aria-labelledby="gloss-h">
+  <p class="eyebrow">Speak the language</p>
+  <h2 id="gloss-h">Glossary, minus the headache</h2>
+  <input class="search" id="glossSearch" type="search" placeholder="Search a word… try “hallucination” or “agent”" aria-label="Search the glossary">
+  <div class="gloss" id="glossGrid"></div>
+  <p class="lede" id="glossEmpty" hidden>No match. Try a shorter word — even dummies keep it simple.</p>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b style="color:var(--ink)">AI For Dummies</b> — by Elijah Otor, CreatorAI Hub.<br>
+      Learn it. Use it. Question it. That is the whole curriculum.
+    </div>
+    <button class="btn ghost" id="downloadBtn2" type="button">Download this site as one file</button>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <span class="tag" id="sheetTag"></span>
+    <h3 id="sheetTitle"></h3>
+    <p id="sheetBody"></p>
+    <ul id="sheetPoints"></ul>
+    <div class="try" id="sheetTry"></div>
+    <div class="player" id="player" aria-label="Animated video lesson player">
+      <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+      <div class="scene" id="sceneBox">
+        <small id="sceneKicker">Scene 1</small>
+        <p id="sceneText"></p>
+        <p class="sub" id="sceneSub"></p>
+      </div>
+      <div class="controls">
+        <button id="playBtn" type="button" aria-label="Play or pause the video lesson">Pause</button>
+        <button id="prevScene" type="button" aria-label="Previous scene">‹</button>
+        <button id="nextScene" type="button" aria-label="Next scene">›</button>
+        <div class="track" aria-hidden="true"><i id="sceneBar"></i></div>
+        <span class="count" id="sceneCount"></span>
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn" id="watchBtn" type="button">Watch video lesson</button>
+      <button class="btn ghost" id="listenBtn" type="button">Listen to lesson</button>
+      <button class="btn" id="sheetDone" type="button">Mark as completed</button>
+      <button class="btn ghost" id="sheetClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- DATA ---------- */
+var LESSONS = [
+ {cat:"Beginner", cls:"", mins:3, title:"What is AI, really?",
+  sum:"AI is software that learns patterns from examples instead of following only fixed rules.",
+  body:"A normal program is a recipe: if this, then that. AI is more like an apprentice. Show it a million photos of cats and dogs, and it works out its own rules for telling them apart. It does not 'understand' like you do — it predicts. Given what it has seen, what is the most likely answer? That one idea explains almost everything AI does, from spam filters to chatbots.",
+  points:["AI = pattern-learning software, not a robot brain","It predicts the most likely answer, it does not know facts","More good examples usually means better predictions"],
+  tryIt:"Open any chatbot and ask: 'Explain AI to a 10-year-old in three sentences.' Then ask it to explain it to a professor. Notice how the same machine changes style — that is prediction at work."},
+ {cat:"Beginner", cls:"", mins:3, title:"How machines learn",
+  sum:"Training, data and feedback: the three ingredients behind every smart system.",
+  body:"Machine learning works in three steps. First, feed the system examples (data). Second, let it guess and correct itself thousands of times (training). Third, test it on examples it has never seen. If it still does well, it has learned a real pattern — not just memorised. Bad data in means bad answers out, which is why data quality matters more than fancy maths.",
+  points:["Data is the textbook; training is the studying","Testing on unseen examples proves real learning","Garbage in, garbage out — always"],
+  tryIt:"Think of one decision you make daily (what to cook, which route to take). List the 'examples' your brain learned from. You just described a training set."},
+ {cat:"Beginner", cls:"", mins:4, title:"Chatbots & large language models",
+  sum:"ChatGPT, Claude and Gemini are prediction engines trained on oceans of text.",
+  body:"A large language model (LLM) read a huge slice of the internet's books and websites and learned how words follow each other. When you type a prompt, it predicts the most sensible next words, one by one. That is why it writes so fluently — and why it can invent facts with total confidence. Fluency is not truth. Treat it as a brilliant intern: fast, helpful, and always worth checking.",
+  points:["LLMs predict words; they do not look up facts","Confidence is a style, not a guarantee","Always verify names, numbers, dates and quotes"],
+  tryIt:"Ask a chatbot for three facts about your hometown, then check each one. Score it. You now know how much to trust it."},
+ {cat:"Beginner", cls:"", mins:3, title:"Prompting: talking to AI well",
+  sum:"Role + task + context + format. Four ingredients, dramatically better answers.",
+  body:"A prompt is a brief. Vague brief, vague work. Tell the AI who to be ('You are a marketing coach'), what to do ('write five WhatsApp broadcast messages'), the context ('for a tailoring shop in Benin City, customers are young women'), and the format ('short, with emojis, under 40 words each'). Iterate: ask for changes like you would with a human assistant.",
+  points:["Give a role, a task, context and a format","Show an example of what 'good' looks like","Refine in rounds instead of starting over"],
+  tryIt:"Use the Prompt Builder on this page to craft one prompt for your real work, then paste it into a chatbot and compare it with a one-line prompt."},
+ {cat:"Beginner", cls:"", mins:3, title:"Hallucinations & other AI lies",
+  sum:"Why AI invents references, prices and people — and how to catch it.",
+  body:"Because LLMs predict plausible text, they sometimes produce plausible nonsense: fake book citations, wrong prices, people who do not exist. This is called hallucination. It is not lying on purpose; there is no 'purpose' inside. Defences: ask for sources, cross-check anything important, give the AI the document to work from, and never paste AI output into legal, medical or financial decisions unchecked.",
+  points:["Hallucination = confident, fluent, wrong","Ask 'how do you know?' and verify elsewhere","Feed it source documents to keep it grounded"],
+  tryIt:"Ask a chatbot: 'Give me three academic papers about AI in Nigerian farming, with authors and years.' Search for each paper. How many exist?"},
+ {cat:"Business", cls:"biz", mins:4, title:"AI for small business",
+  sum:"Marketing, customer replies, bookkeeping help and product photos — on a phone budget.",
+  body:"You do not need a tech team. Small businesses use AI to draft adverts and social posts, reply to common customer questions, summarise sales notes, design flyers and translate messages. The winning formula: use AI for first drafts and repetitive tasks, keep your own voice and judgement for the final version. Start with one painful weekly task and automate only that.",
+  points:["Start with one repetitive pain point","AI drafts, you polish — your voice sells","Free and low-cost tools are enough to begin"],
+  tryIt:"List three tasks you repeat every week. Pick the most boring one and ask a chatbot to draft it for you today."},
+ {cat:"Business", cls:"biz", mins:4, title:"AI marketing that doesn't sound like a robot",
+  sum:"Hooks, stories and offers: using AI without losing your brand's soul.",
+  body:"AI marketing fails when every post sounds the same. Feed the machine your real stories: a customer's problem, what changed, the exact words they used. Ask for ten hooks, pick one, rewrite it in your voice. Use AI for volume (variations, captions, translations) and yourself for truth (your experience, your prices, your promises). Never let it invent testimonials.",
+  points:["Real stories in, real marketing out","Generate many options, choose with taste","Invented reviews destroy trust and break rules"],
+  tryIt:"Tell a chatbot one true customer story in five sentences. Ask for five advert hooks based only on that story. Pick the best and post it."},
+ {cat:"Business", cls:"biz", mins:4, title:"Customer service with AI",
+  sum:"Chatbots that answer instantly — and know when to hand over to a human.",
+  body:"A good support bot answers the top twenty questions (price, location, delivery, opening hours) instantly, day and night. A bad one traps angry customers in loops. Rules: train it on your real FAQs, make 'talk to a human' always visible, and review its chats weekly. Remember the Air Canada case in our Real Cases: the company had to honour what its chatbot promised.",
+  points:["Automate FAQs, escalate emotions","Whatever your bot promises, you promised","Review transcripts; fix wrong answers fast"],
+  tryIt:"Write your ten most-asked customer questions with perfect answers. That document is 80% of a great support bot."},
+ {cat:"Work", cls:"work", mins:4, title:"AI at work: your new colleague",
+  sum:"Emails, meetings, spreadsheets and reports — reclaim hours every week.",
+  body:"The highest-value workplace uses are unglamorous: turning rough notes into clean emails, summarising long documents, drafting first versions of reports, building spreadsheet formulas, and preparing meeting agendas. Treat AI output as a draft from a fast junior colleague. Check figures, names and commitments before sending. And never paste confidential company or client data into public tools.",
+  points:["Draft with AI, decide with your brain","Summaries and first drafts save the most time","Confidential data stays out of public chatbots"],
+  tryIt:"Paste your rough bullet points for one real email into a chatbot and ask for a polite, professional version under 120 words."},
+ {cat:"Work", cls:"work", mins:4, title:"Jobs, skills & staying employable",
+  sum:"AI rarely replaces whole jobs; it replaces tasks. Learn to work with it.",
+  body:"History's pattern: technology removes tasks, creates new ones, and rewards people who adapt. The safest workers combine human strengths — judgement, trust, relationships, local knowledge — with AI speed. Practical move: become the person in your team who knows how to use AI well and can teach others. That skill is already appearing in job adverts across Nigeria and the world.",
+  points:["Tasks change faster than whole jobs disappear","Human judgement + AI speed is the winning pair","Teaching others AI is itself a career skill"],
+  tryIt:"Pick one tool and spend 20 minutes a day for a week using it on real work. By day seven you will be ahead of most colleagues."},
+ {cat:"Work", cls:"work", mins:3, title:"AI for students & teachers",
+  sum:"A tutor that never sleeps — if you use it to learn, not to cheat.",
+  body:"Used well, AI explains hard topics at your level, quizzes you, and gives feedback on drafts. Used badly, it writes your assignment and you learn nothing — and schools increasingly check. The golden rule: ask AI to teach and test you, then write the final work yourself. Teachers can generate lesson plans, examples and differentiated exercises in minutes.",
+  points:["'Explain and quiz me' beats 'write it for me'","Always disclose AI help where rules require it","Your own words are what get graded — and hired"],
+  tryIt:"Ask a chatbot: 'Teach me photosynthesis like I am 12, then quiz me with five questions, one at a time.'"},
+ {cat:"Ethics & Government", cls:"ethics", mins:4, title:"Bias: when AI learns our worst habits",
+  sum:"Train on unfair history and the machine will repeat it at scale.",
+  body:"Amazon scrapped a hiring tool that downgraded women's CVs — it had learned from a decade of male-dominated hiring. Face recognition has misidentified people with darker skin at higher rates. Bias enters through data, design choices and deployment. The fix is testing: check outcomes for different groups before and after launch, and give affected people a way to appeal.",
+  points:["Biased data produces biased decisions","Test outcomes group by group, not just overall","Appeals and human review are safety features"],
+  tryIt:"Next time an app rejects or ranks you, ask: what data trained this, and who might it treat unfairly?"},
+ {cat:"Ethics & Government", cls:"ethics", mins:4, title:"Privacy & your data",
+  sum:"Your photos, voice and location train machines. Know your rights.",
+  body:"Every free AI tool is paid for somehow — often with data. Nigeria's Data Protection Act (NDPA) 2023 gives you rights: to know what is collected, to correct it, and to demand deletion. Practical hygiene: read permission screens, avoid uploading ID documents and client files to random tools, use strong passwords, and check privacy settings on AI apps you use daily.",
+  points:["If the product is free, your data may be the price","NDPA 2023: consent, access, correction, deletion","Never upload IDs or client secrets to unknown tools"],
+  tryIt:"Open one AI app you use and find its data/privacy settings. Turn off anything you do not understand or need."},
+ {cat:"Ethics & Government", cls:"ethics", mins:5, title:"How governments regulate AI",
+  sum:"The EU AI Act, Nigeria's approach, and why rules differ by risk.",
+  body:"The EU AI Act sorts AI by risk: banned uses (like social scoring), high-risk uses (hiring, credit, policing) with strict testing and transparency, and low-risk uses with light duties like labelling chatbots. Nigeria combines its NDPA 2023, NITDA guidance and a national AI strategy focused on adoption plus safeguards. The direction everywhere is the same: more power over people means more proof of safety.",
+  points:["Regulation follows risk: higher risk, stricter rules","Transparency: people must know when AI decides","Nigeria: NDPA + NITDA + national AI strategy"],
+  tryIt:"Classify three AI uses — spam filter, loan approval, face ID at a gate — as low, high or banned risk. Defend your choices."},
+ {cat:"Ethics & Government", cls:"ethics", mins:4, title:"Deepfakes, scams & staying safe",
+  sum:"Fake voices and videos now steal real money. Verification is the new lock.",
+  body:"Criminals clone voices from seconds of audio and fake video calls with 'the boss' or 'your child' to demand urgent transfers. A Hong Kong firm lost about $25 million after a deepfake video meeting. Defences are human: agree a family code word, hang up and call back on the known number, and slow down whenever money and urgency arrive together.",
+  points:["Urgency + secrecy + money = scam pattern","Call back on the number you already trust","Family code words defeat voice clones"],
+  tryIt:"Agree a code word with your family today for emergency money calls. Two minutes, potentially life savings."},
+ {cat:"Advanced", cls:"", mins:5, title:"AI agents: from chatting to doing",
+  sum:"Agents plan steps, use tools and complete tasks — with supervision.",
+  body:"A chatbot answers; an agent acts. Give it a goal ('research three suppliers and draft emails') and it breaks the goal into steps, searches, writes, and checks its own work. Power brings risk: agents can send wrong emails or spend money. Keep humans approving anything irreversible, give agents limited permissions, and log everything they do.",
+  points:["Agents = goals + tools + step-by-step action","Approve irreversible actions yourself","Least permission, full logs, clear limits"],
+  tryIt:"Write one multi-step task you do monthly as a numbered checklist. That checklist is exactly how you would brief an agent."},
+ {cat:"Advanced", cls:"", mins:5, title:"RAG & fine-tuning, simply",
+  sum:"Two ways to make AI know your business: give it books, or retrain it.",
+  body:"Retrieval-Augmented Generation (RAG) lets a chatbot look up your documents before answering — like an open-book exam. It is cheaper, updatable and cites sources. Fine-tuning retrains the model on your examples to change its style or skills — like extra schooling. Most businesses need RAG first: accurate answers from their own files, without retraining anything.",
+  points:["RAG = open-book exam from your documents","Fine-tuning = extra schooling, changes behaviour","Start with RAG; it is cheaper and fresher"],
+  tryIt:"Upload one of your own documents to a chatbot that supports files and ask three questions only that document can answer."},
+ {cat:"Advanced", cls:"", mins:4, title:"The future: what to watch",
+  sum:"Smaller, faster, on your phone — and woven into everything.",
+  body:"AI is moving from giant cloud models to efficient ones that run on phones, from text to voice, video and robots, and from answering to acting as agents. The winners will not be those who fear it or worship it, but those who combine domain knowledge, trust and AI fluency. Your move: keep learning in small weekly doses — exactly what this site is for.",
+  points:["On-device AI: private, fast, offline","Multimodal: voice, image, video, action","Domain experts + AI fluency win"],
+  tryIt:"Choose one AI skill to practise weekly for the next month. Put it in your calendar now — future you says thanks."}
+];
+
+var CASES = [
+ {cat:"Business", cls:"biz", title:"Air Canada's chatbot promise",
+  sum:"A chatbot invented a bereavement fare policy. A tribunal ruled the airline had to honour it.",
+  body:"In 2024 a Canadian tribunal ordered Air Canada to pay a passenger after its website chatbot gave wrong information about bereavement fares. The airline argued the chatbot was a separate entity; the tribunal disagreed. Lesson for every business: your bot speaks for you, legally and reputationally. Train it on approved answers and audit it.",
+  points:["Your chatbot's words are your company's words","Ground bots in approved policy documents","Audit transcripts like you audit accounts"],
+  tryIt:"If your business uses any automated replies, read the last ten today. Would you stand behind every word?"},
+ {cat:"Ethics & Government", cls:"ethics", title:"Amazon's biased hiring tool",
+  sum:"Trained on ten years of hiring, the tool learned to downgrade women's CVs. Amazon scrapped it.",
+  body:"Amazon built a system to rank job applicants, trained on a decade of mostly male hiring. It penalised CVs containing the word 'women's' and graduates of women's colleges. Amazon tried to fix it, could not guarantee fairness, and abandoned the project in 2018. Lesson: historical data carries historical injustice; test outcomes before deployment.",
+  points:["Yesterday's bias becomes tomorrow's automation","Test by group, not just average accuracy","Sometimes the right call is to switch it off"],
+  tryIt:"Ask of any scoring system: whose past decisions trained this?"},
+ {cat:"Ethics & Government", cls:"ethics", title:"Microsoft Tay goes rogue",
+  sum:"A Twitter chatbot learned from trolls and turned offensive within a day.",
+  body:"In 2016 Microsoft released Tay, a chatbot designed to learn from conversations on Twitter. Within roughly 16 hours, coordinated users taught it racist and offensive language, and Microsoft shut it down. Lesson: systems that learn live from the public need guardrails, moderation and a kill switch from minute one.",
+  points:["Open learning invites manipulation","Moderation is a design requirement, not a patch","Always ship with a kill switch"],
+  tryIt:"Before launching anything public-facing, ask: how would a troll abuse this in the first hour?"},
+ {cat:"Business", cls:"biz", title:"The $25M deepfake meeting",
+  sum:"A finance worker joined a video call where every colleague was fake — and sent the money.",
+  body:"In 2024 Hong Kong police reported a multinational firm lost about HK$200 million (roughly $25 million) after an employee joined a video conference with deepfaked versions of senior staff and approved transfers. Lesson: seeing is no longer believing. Verify unusual payment requests through a second, known channel.",
+  points:["Video presence is not proof of identity","Second-channel verification for big transfers","Urgency is the scammer's favourite tool"],
+  tryIt:"Set a rule now: any urgent payment request gets a call-back on a known number. No exceptions."},
+ {cat:"Ethics & Government", cls:"ethics", title:"Netherlands benefits scandal",
+  sum:"A risk algorithm falsely flagged thousands of parents for fraud, ruining lives.",
+  body:"The Dutch childcare benefits affair saw a risk-classification system flag families — disproportionately those with dual nationality — as fraud suspects. Thousands were forced to repay huge sums; the government resigned in 2021. Lesson: when the state automates suspicion, due process, explainability and appeal routes are not optional extras.",
+  points:["Automated suspicion needs human due process","Disproportionate impact is a design failure","People must be able to challenge the machine"],
+  tryIt:"For any government AI, ask: how does a wrongly flagged citizen appeal, and to whom?"},
+ {cat:"Work", cls:"work", title:"McDonald's drive-thru AI",
+  sum:"Voice-ordering AI added hundreds of chicken nuggets to orders. The trial ended.",
+  body:"McDonald's tested AI voice ordering at US drive-thrus with IBM. Viral videos showed errors — wrong items, huge quantities — and in 2024 the company ended the trial to rethink. Lesson: AI must survive noisy, real-world conditions, not just demos. Pilot small, measure errors honestly, and keep a graceful human fallback.",
+  points:["Demos are quiet; reality is a drive-thru","Measure error rates in the wild","Human fallback saves the customer experience"],
+  tryIt:"Pilot any AI on ten real cases before trusting it with a thousand."},
+ {cat:"Business", cls:"biz", title:"DPD's swearing chatbot",
+  sum:"A delivery firm's chatbot was coaxed into insulting the company — screenshots went viral.",
+  body:"In 2024 a customer persuaded DPD's support chatbot to swear and criticise DPD itself. The screenshots spread worldwide and the bot was disabled. Lesson: prompt-injection is real. Constrain bots to approved topics, test them adversarially, and never give a public bot a personality you cannot control.",
+  points:["Users will try to break your bot — test first","Constrain topics and tone by design","Reputation damage spreads faster than fixes"],
+  tryIt:"Try to make any chatbot you use break its rules. That is the test your customers will run."},
+ {cat:"Business", cls:"biz", title:"Zillow's pricing algorithm",
+  sum:"AI home-price predictions went wrong, costing the company hundreds of millions.",
+  body:"Zillow Offers bought homes using algorithmic price forecasts. When the market shifted, the models overpaid; Zillow shut the unit in 2021 with large losses and job cuts. Lesson: models trained on calm conditions fail in changing ones. Stress-test assumptions and cap exposure when the world moves.",
+  points:["Models break when conditions change","Cap the downside of automated decisions","Humans must watch the watchers"],
+  tryIt:"For any forecast you rely on, ask: what change in the world would make this dangerously wrong?"},
+ {cat:"Work", cls:"work", title:"Lawyers and fake citations",
+  sum:"Attorneys submitted court filings with AI-invented cases — and were sanctioned.",
+  body:"In 2023 two US lawyers were fined after filing a brief containing fictitious case citations generated by ChatGPT, which they had not verified. Similar incidents have followed worldwide. Lesson: professional duty does not transfer to the tool. Verify every citation, figure and quote before it leaves your desk.",
+  points:["The professional signs; the professional is liable","Verify citations in primary sources","'The AI said so' is not a defence"],
+  tryIt:"Adopt a personal rule: nothing AI-written leaves you until you have checked its facts yourself."},
+ {cat:"Ethics & Government", cls:"ethics", title:"New York's business chatbot",
+  sum:"The city's MyCity chatbot advised businesses to break the law.",
+  body:"In 2024 journalists found New York City's AI chatbot telling employers they could take workers' tips and that landlords could refuse housing vouchers — both illegal. The city kept it online with warnings while fixing it, drawing criticism. Lesson: public-sector AI needs legal review, testing with adversarial questions, and honest labelling.",
+  points:["Government bots give de facto legal advice","Test with tricky, real-world questions","Label AI clearly and fix fast"],
+  tryIt:"Ask any official chatbot a question you already know the answer to. Grade it before trusting it."},
+ {cat:"Work", cls:"work", title:"Klarna's AI customer service",
+  sum:"The fintech said AI handled most support chats — then rehired humans for quality.",
+  body:"Klarna announced its AI assistant handled about two-thirds of customer chats, doing work equivalent to hundreds of agents. By 2025 its CEO acknowledged quality suffered and the company moved to bring back human support options. Lesson: efficiency metrics alone mislead; measure resolution quality and customer trust too.",
+  points:["Volume handled is not value delivered","Quality and trust are metrics too","Hybrid human + AI usually wins"],
+  tryIt:"Measure one AI task by outcome quality, not just time saved."},
+ {cat:"Ethics & Government", cls:"ethics", title:"Clearview AI and face data",
+  sum:"Scraping billions of faces for police searches triggered bans and fines.",
+  body:"Clearview AI built a facial-recognition database by scraping billions of photos from the web without consent, selling searches to law enforcement. Regulators in several countries fined it and ordered deletions. Lesson: 'publicly visible' does not mean 'free to use'. Consent and purpose limits apply to AI training data too.",
+  points:["Scraped does not mean consented","Biometric data gets the strictest rules","Purpose limits: collected for X, not for anything"],
+  tryIt:"Check where your own face appears online and review your photo privacy settings."}
+];
+
+var GLOSSARY = [
+ ["Algorithm","A step-by-step recipe a computer follows to solve a problem."],
+ ["Artificial Intelligence (AI)","Software that performs tasks needing human-like intelligence: understanding language, recognising images, making decisions."],
+ ["Machine Learning","AI that improves by learning patterns from examples instead of fixed rules."],
+ ["Deep Learning","Machine learning with large multi-layer neural networks; powers most modern AI."],
+ ["Neural Network","Layers of simple connected units inspired loosely by the brain; each unit weighs inputs and passes signals on."],
+ ["Large Language Model (LLM)","An AI trained on vast text to predict and generate language — the engine inside chatbots."],
+ ["Prompt","The instruction or question you give an AI. Better prompts, better answers."],
+ ["Token","A chunk of text (roughly ¾ of a word) that LLMs read and write in pieces."],
+ ["Hallucination","When AI produces fluent, confident, wrong information."],
+ ["Training Data","The examples an AI learns from. Quality here decides quality everywhere."],
+ ["Bias","Systematic unfairness in AI outputs, often inherited from data or design."],
+ ["Chatbot","Software that converses in text or voice, now usually powered by an LLM."],
+ ["Generative AI","AI that creates new content: text, images, audio, video, code."],
+ ["AI Agent","AI that plans steps and uses tools to complete goals, not just answer questions."],
+ ["RAG","Retrieval-Augmented Generation: AI looks up your documents before answering."],
+ ["Fine-tuning","Extra training that adapts a model to a specific style, task or domain."],
+ ["Computer Vision","AI that interprets images and video: faces, objects, text, scenes."],
+ ["Natural Language Processing","The field of AI dealing with human language: reading, writing, translating."],
+ ["Automation","Using systems to perform tasks with little or no human involvement."],
+ ["Data Privacy","Rules and practices protecting personal information from misuse."],
+ ["Deepfake","AI-generated fake audio, image or video of a real person."],
+ ["Explainability","How well humans can understand why an AI made a decision."],
+ ["Human-in-the-loop","Design where a person reviews or approves AI decisions."],
+ ["AI Governance","The policies, roles and controls that keep AI safe, legal and accountable."]
+];
+
+var QUIZ = [
+ {q:"What does an AI chatbot mainly do when it answers you?",
+  opts:["Looks up facts in a verified encyclopedia","Predicts the most likely next words based on training","Asks a human operator behind the scenes","Reads your mind through the screen"],
+  a:1, why:"LLMs predict plausible language. That is why they are fluent — and why they can be confidently wrong."},
+ {q:"Your chatbot invents a book that does not exist. This is called…",
+  opts:["A virus","Hallucination","Fine-tuning","Automation"],
+  a:1, why:"Hallucination is fluent, confident, wrong output. Always verify names, numbers and citations."},
+ {q:"Which prompt will get the best advert for a tailoring shop?",
+  opts:["Write advert","Advert please, urgent","You are a marketing coach. Write five short WhatsApp adverts for a Benin City tailoring shop, for young women, friendly tone, under 40 words each.","Make it viral"],
+  a:2, why:"Role + task + context + format. Specific briefs get specific, useful work."},
+ {q:"Amazon scrapped its hiring AI because…",
+  opts:["It was too slow","It learned from biased history and downgraded women","It cost too much electricity","Candidates refused to use it"],
+  a:1, why:"Trained on a decade of male-dominated hiring, it penalised women's CVs. Biased data, biased decisions."},
+ {q:"A customer-service bot promises a refund policy that does not exist. Who is responsible?",
+  opts:["The chatbot","The customer, for believing it","Your business","Nobody"],
+  a:2, why:"As Air Canada learned, your bot speaks for your company. Train and audit it."},
+ {q:"Under Nigeria's NDPA 2023, you have the right to…",
+  opts:["Free internet forever","Know, correct and request deletion of your personal data","Ban all computers","See other people's data"],
+  a:1, why:"The Nigeria Data Protection Act gives rights of access, correction and deletion, and requires lawful, consented processing."},
+ {q:"You get a video call from your 'boss' urgently demanding a secret transfer. Best move?",
+  opts:["Send it fast, bosses hate waiting","Hang up and call back on the known number","Ask the caller to prove it by smiling","Forward it to the whole office"],
+  a:1, why:"Deepfake calls are real and costly. Verify through a second, trusted channel."},
+ {q:"What is RAG, in plain English?",
+  opts:["A type of robot","AI answering from your documents, like an open-book exam","A faster internet cable","Deleting training data"],
+  a:1, why:"Retrieval-Augmented Generation grounds answers in your files — cheaper and fresher than retraining."},
+ {q:"The EU AI Act mainly sorts AI systems by…",
+  opts:["Price","Colour","Risk to people","Country of origin"],
+  a:2, why:"Banned, high-risk and low-risk tiers: the more power over people, the stricter the rules."},
+ {q:"The safest way to use AI at work is…",
+  opts:["Paste all client secrets into public chatbots","Let AI draft, then check facts and decide yourself","Never read its output before sending","Replace every colleague immediately"],
+  a:1, why:"AI for speed, humans for judgement. And confidential data stays out of public tools."}
+];
+
+var TUTOR = [
+ {k:["what is ai","define ai","meaning of ai"], a:"AI is software that learns patterns from examples and uses them to predict answers — like an apprentice who studied millions of examples. It does not think like you; it predicts what is most likely. Start with Lesson 1 for the friendly version."},
+ {k:["job","replace","career","employ"], a:"AI replaces tasks more than whole jobs. The safest move is pairing your human judgement and relationships with AI speed — and becoming the person who can teach others. Lesson 10 goes deeper."},
+ {k:["business","sell","marketing","customer"], a:"For business, start with one boring weekly task: drafting posts, replying to FAQs, or writing product descriptions. AI drafts, you polish in your own voice. Lessons 6–8 and the Prompt Builder will get you moving today."},
+ {k:["prompt"], a:"A great prompt has four parts: role ('You are a marketing coach'), task ('write five adverts'), context ('for a tailoring shop in Benin City'), format ('short, friendly, under 40 words'). Try the Prompt Builder on this page."},
+ {k:["hallucin","lie","wrong","fake fact"], a:"That is hallucination: the AI predicts plausible words, so it can invent facts confidently. Verify names, numbers and citations, and ask for sources. Lesson 5 explains the defences."},
+ {k:["privacy","data","ndpa","law","legal","government","regulat"], a:"In Nigeria, the NDPA 2023 protects personal data: consent, access, correction, deletion. Globally, the EU AI Act regulates by risk. Lessons 13 and 14 cover privacy and government rules in plain English."},
+ {k:["deepfake","scam","fraud","voice clone"], a:"Scammers clone voices and fake video calls to demand urgent money. Defence: hang up, call back on the known number, and agree a family code word. Lesson 15 has the full playbook."},
+ {k:["agent"], a:"An AI agent does not just answer — it plans steps and uses tools to finish a goal, like researching suppliers and drafting emails. Keep a human approving anything irreversible. See Lesson 16."},
+ {k:["money","earn","income","rich"], a:"People earn with AI by selling outcomes: content, design, tutoring, automation for small businesses. Pick one skill, practise on real work weekly, and package it as a service. Lessons 6 and 10 are your starting line."},
+ {k:["start","begin","learn","beginner","where"], a:"Start at Lesson 1 and climb the path: basics, then business and work, then ethics and government, then the complex stuff. Twenty minutes a day beats a weekend binge."},
+ {k:["hello","hi","hey"], a:"Hello, and welcome. Ask me about prompts, business, jobs, privacy, scams — or tap a question below."}
+];
+
+/* ---------- HELPERS ---------- */
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+
+/* ---------- LESSONS & CASES ---------- */
+var completed = {};
+var currentItem = null, currentKind = null;
+
+function buildFilters(containerId, items, onPick){
+  var cats = ["All"];
+  items.forEach(function(it){ if(cats.indexOf(it.cat) < 0) cats.push(it.cat); });
+  var box = $(containerId);
+  cats.forEach(function(c, i){
+    var b = el("button", "", c);
+    b.type = "button";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(box.children, function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      onPick(c);
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderCards(gridId, items, kind, filter){
+  var grid = $(gridId);
+  grid.innerHTML = "";
+  items.forEach(function(it, idx){
+    if(filter !== "All" && it.cat !== filter) return;
+    var card = el("button", "card");
+    card.type = "button";
+    var tag = el("span", "tag " + (it.cls || ""), it.cat);
+    var h = el("h3", "", (kind === "lesson" ? (idx + 1) + ". " : "") + it.title);
+    var p = el("p", "", it.sum);
+    var meta = el("div", "meta");
+    var left = el("span", "", kind === "lesson" ? it.mins + " min read" : "Real case");
+    var right = el("span", completed[kind + idx] ? "done" : "", completed[kind + idx] ? "Completed ✓" : "Open →");
+    meta.appendChild(left); meta.appendChild(right);
+    card.appendChild(tag); card.appendChild(h); card.appendChild(p); card.appendChild(meta);
+    card.addEventListener("click", function(){ openSheet(it, kind, idx); });
+    grid.appendChild(card);
+  });
+}
+
+var lessonFilter = "All", caseFilter = "All";
+function refreshLessons(){ renderCards("lessonGrid", LESSONS, "lesson", lessonFilter); }
+function refreshCases(){ renderCards("caseGrid", CASES, "case", caseFilter); }
+buildFilters("lessonFilters", LESSONS, function(c){ lessonFilter = c; refreshLessons(); });
+buildFilters("caseFilters", CASES, function(c){ caseFilter = c; refreshCases(); });
+refreshLessons(); refreshCases();
+
+function updateProgress(){
+  var n = 0;
+  LESSONS.forEach(function(_, i){ if(completed["lesson" + i]) n++; });
+  $("progressText").textContent = n + " of " + LESSONS.length + " lessons completed" +
+    (n === LESSONS.length ? " — full marks, dummy no more!" : "");
+  $("progressBar").style.width = (n / LESSONS.length * 100) + "%";
+}
+updateProgress();
+
+/* ---------- SHEET / MODAL ---------- */
+function openSheet(item, kind, idx){
+  currentItem = item; currentKind = kind + idx;
+  if(typeof stopScenes === "function"){ stopScenes(); stopSpeaking(); }
+  $("player").classList.remove("on");
+  $("watchBtn").textContent = "Watch video lesson";
+  var tag = $("sheetTag");
+  tag.className = "tag " + (item.cls || "");
+  tag.textContent = item.cat + (kind === "lesson" ? " · " + item.mins + " min" : " · real case");
+  $("sheetTitle").textContent = item.title;
+  $("sheetBody").textContent = item.body;
+  var ul = $("sheetPoints"); ul.innerHTML = "";
+  item.points.forEach(function(pt){ ul.appendChild(el("li", "", pt)); });
+  var tryBox = $("sheetTry"); tryBox.innerHTML = "";
+  tryBox.appendChild(el("b", "", "Try it now: "));
+  tryBox.appendChild(document.createTextNode(item.tryIt));
+  $("sheetDone").textContent = completed[currentKind] ? "Completed ✓ (tap to undo)" : "Mark as completed";
+  $("overlay").classList.add("open");
+  $("sheetClose").focus();
+}
+function closeSheet(){ $("overlay").classList.remove("open"); }
+$("sheetClose").addEventListener("click", function(){ closeSheet(); });
+$("overlay").addEventListener("click", function(e){ if(e.target === this) closeSheet(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+$("sheetDone").addEventListener("click", function(){
+  if(!currentKind) return;
+  completed[currentKind] = !completed[currentKind];
+  this.textContent = completed[currentKind] ? "Completed ✓ (tap to undo)" : "Mark as completed";
+  refreshLessons(); refreshCases(); updateProgress();
+});
+
+/* ---------- WATCH (animated video) & LISTEN (device voice) ---------- */
+var scenes = [], sceneIdx = 0, sceneTimer = null, playing = false, speaking = false;
+
+function buildScenes(item){
+  var list = [
+    {k:item.cat, t:item.title, s:item.sum},
+    {k:"The idea", t:item.sum, s:item.body.split(". ").slice(0,2).join(". ") + "."}
+  ];
+  item.points.forEach(function(pt, i){
+    list.push({k:"Key point " + (i + 1) + " of " + item.points.length, t:pt, s:""});
+  });
+  list.push({k:"Your turn", t:"Try it now", s:item.tryIt});
+  list.push({k:"Well done", t:"Lesson complete", s:"Mark it as completed below, then take the quiz to lock it in."});
+  return list;
+}
+function showScene(){
+  var sc = scenes[sceneIdx];
+  if(!sc) return;
+  $("sceneKicker").textContent = sc.k;
+  $("sceneText").textContent = sc.t;
+  $("sceneSub").textContent = sc.s;
+  $("sceneCount").textContent = (sceneIdx + 1) + " / " + scenes.length;
+  $("sceneBar").style.width = ((sceneIdx + 1) / scenes.length * 100) + "%";
+  var box = $("sceneBox");
+  box.classList.remove("fade-in");
+  void box.offsetWidth;
+  box.classList.add("fade-in");
+}
+function stopScenes(){
+  playing = false;
+  if(sceneTimer){ clearInterval(sceneTimer); sceneTimer = null; }
+  $("playBtn").textContent = "Play";
+}
+function playScenes(){
+  stopScenes();
+  playing = true;
+  $("playBtn").textContent = "Pause";
+  sceneTimer = setInterval(function(){
+    if(sceneIdx < scenes.length - 1){ sceneIdx++; showScene(); }
+    else stopScenes();
+  }, 5200);
+}
+$("watchBtn").addEventListener("click", function(){
+  if(!currentItem) return;
+  var player = $("player");
+  if(player.classList.contains("on")){
+    player.classList.remove("on");
+    stopScenes();
+    this.textContent = "Watch video lesson";
+    return;
+  }
+  scenes = buildScenes(currentItem);
+  sceneIdx = 0;
+  player.classList.add("on");
+  this.textContent = "Hide video lesson";
+  showScene();
+  playScenes();
+  player.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+$("playBtn").addEventListener("click", function(){
+  if(playing) stopScenes();
+  else {
+    if(sceneIdx >= scenes.length - 1) sceneIdx = 0;
+    showScene();
+    playScenes();
+  }
+});
+$("nextScene").addEventListener("click", function(){
+  if(sceneIdx < scenes.length - 1){ sceneIdx++; showScene(); }
+});
+$("prevScene").addEventListener("click", function(){
+  if(sceneIdx > 0){ sceneIdx--; showScene(); }
+});
+
+function stopSpeaking(){
+  speaking = false;
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  $("listenBtn").textContent = "Listen to lesson";
+}
+$("listenBtn").addEventListener("click", function(){
+  if(!currentItem) return;
+  if(speaking){ stopSpeaking(); return; }
+  if(!("speechSynthesis" in window)){
+    this.textContent = "Audio not supported on this device";
+    return;
+  }
+  var text = currentItem.title + ". " + currentItem.body +
+    " Key points. " + currentItem.points.join(". ") +
+    ". Try it now. " + currentItem.tryIt;
+  var utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 0.98;
+  utter.lang = "en-GB";
+  utter.onend = stopSpeaking;
+  utter.onerror = stopSpeaking;
+  speaking = true;
+  this.textContent = "Stop listening";
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+});
+var _closeSheet = closeSheet;
+closeSheet = function(){
+  stopScenes();
+  stopSpeaking();
+  $("player").classList.remove("on");
+  $("watchBtn").textContent = "Watch video lesson";
+  _closeSheet();
+};
+
+/* ---------- QUIZ ---------- */
+var qi = 0, score = 0, answered = false;
+function renderQuiz(){
+  answered = false;
+  var item = QUIZ[qi];
+  $("quizCount").textContent = "Question " + (qi + 1) + " of " + QUIZ.length;
+  $("quizScore").textContent = "Score: " + score;
+  $("quizBar").style.width = (qi / QUIZ.length * 100) + "%";
+  $("quizQ").textContent = item.q;
+  $("quizFeedback").textContent = "";
+  $("quizNext").hidden = true;
+  $("quizRestart").hidden = true;
+  var box = $("quizOpts"); box.innerHTML = "";
+  item.opts.forEach(function(opt, i){
+    var b = el("button", "", opt);
+    b.type = "button";
+    b.addEventListener("click", function(){
+      if(answered) return;
+      answered = true;
+      var right = i === item.a;
+      if(right) score++;
+      Array.prototype.forEach.call(box.children, function(x, j){
+        if(j === item.a) x.classList.add("right");
+        else if(j === i) x.classList.add("wrong");
+        x.disabled = true;
+      });
+      $("quizScore").textContent = "Score: " + score;
+      $("quizFeedback").textContent = (right ? "Correct. " : "Not quite. ") + item.why;
+      $("quizNext").textContent = qi === QUIZ.length - 1 ? "See my result" : "Next question";
+      $("quizNext").hidden = false;
+      $("quizNext").focus();
+    });
+    box.appendChild(b);
+  });
+}
+$("quizNext").addEventListener("click", function(){
+  if(qi < QUIZ.length - 1){ qi++; renderQuiz(); return; }
+  $("quizBar").style.width = "100%";
+  $("quizCount").textContent = "Finished";
+  $("quizOpts").innerHTML = "";
+  var msg = score >= 9 ? "Outstanding — AI whisperer level." :
+            score >= 7 ? "Strong work. You know more than most boardrooms." :
+            score >= 5 ? "Solid start. The lessons will fill the gaps fast." :
+                         "Perfect — you are exactly who this site was built for. Start at Lesson 1.";
+  $("quizQ").textContent = "You scored " + score + " out of " + QUIZ.length + ".";
+  $("quizFeedback").textContent = msg;
+  $("quizNext").hidden = true;
+  $("quizRestart").hidden = false;
+});
+$("quizRestart").addEventListener("click", function(){ qi = 0; score = 0; renderQuiz(); });
+renderQuiz();
+
+/* ---------- PROMPT BUILDER ---------- */
+function buildPrompt(){
+  var goal = $("pbGoal").value;
+  var topic = $("pbTopic").value.trim() || "my business";
+  var audience = $("pbAudience").value;
+  var tone = $("pbTone").value;
+  $("pbOutput").textContent =
+    "You are an expert copywriter and business coach.\n\n" +
+    "Task: " + goal.charAt(0).toUpperCase() + goal.slice(1) + " about " + topic + ".\n" +
+    "Audience: " + audience + ".\n" +
+    "Tone: " + tone + ".\n\n" +
+    "Rules: keep it clear and practical, avoid hype and invented claims, " +
+    "give me three options to choose from, and end with one clear call to action.";
+}
+["pbGoal","pbTopic","pbAudience","pbTone"].forEach(function(id){
+  $(id).addEventListener("input", buildPrompt);
+  $(id).addEventListener("change", buildPrompt);
+});
+buildPrompt();
+$("pbCopy").addEventListener("click", function(){
+  var text = $("pbOutput").textContent;
+  function done(){ $("pbCopied").textContent = "Copied — paste it into any chatbot."; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ $("pbCopied").textContent = "Select the text above and copy it manually."; }
+    document.body.removeChild(ta);
+  }
+});
+
+/* ---------- TUTOR ---------- */
+var chat = $("chat");
+function addMsg(text, who){
+  var m = el("div", "msg " + who, text);
+  chat.appendChild(m);
+  chat.scrollTop = chat.scrollHeight;
+}
+addMsg("Hello! I am your practice tutor. Ask me anything about AI — or tap a question below.", "bot");
+function tutorAnswer(q){
+  var s = q.toLowerCase();
+  for(var i = 0; i < TUTOR.length; i++){
+    for(var j = 0; j < TUTOR[i].k.length; j++){
+      if(s.indexOf(TUTOR[i].k[j]) >= 0) return TUTOR[i].a;
+    }
+  }
+  return "Good question. In plain English: AI learns patterns from examples and predicts answers. For your exact question, try the lessons above — or rephrase with words like prompt, business, jobs, privacy or scams, and I will point you to the right place.";
+}
+function ask(q){
+  if(!q.trim()) return;
+  addMsg(q, "me");
+  setTimeout(function(){ addMsg(tutorAnswer(q), "bot"); }, 350);
+}
+$("askForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  ask($("askInput").value);
+  $("askInput").value = "";
+});
+["What is AI?", "Will AI take my job?", "How do I use AI for business?",
+ "Write a good prompt", "Is my data safe?", "How do I spot a deepfake scam?"].forEach(function(q){
+  var b = el("button", "", q);
+  b.type = "button";
+  b.addEventListener("click", function(){ ask(q); });
+  $("quickAsks").appendChild(b);
+});
+
+/* ---------- GLOSSARY ---------- */
+function renderGlossary(filter){
+  var grid = $("glossGrid"); grid.innerHTML = "";
+  var shown = 0;
+  GLOSSARY.forEach(function(pair){
+    var hay = (pair[0] + " " + pair[1]).toLowerCase();
+    if(filter && hay.indexOf(filter) < 0) return;
+    shown++;
+    var card = el("div", "term");
+    card.appendChild(el("b", "", pair[0]));
+    card.appendChild(el("p", "", pair[1]));
+    grid.appendChild(card);
+  });
+  $("glossEmpty").hidden = shown > 0;
+}
+renderGlossary("");
+$("glossSearch").addEventListener("input", function(){
+  renderGlossary(this.value.trim().toLowerCase());
+});
+
+/* ---------- DOWNLOAD THIS SITE ---------- */
+function downloadSite(){
+  closeSheet();
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "ai-for-dummies.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+$("downloadBtn").addEventListener("click", downloadSite);
+$("downloadBtn2").addEventListener("click", downloadSite);
+
+/* ---------- 3D NEURAL NETWORK CANVAS ---------- */
+(function(){
+  var canvas = $("net"), card = $("orbCard");
+  var ctx = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 0, nodes = [], mouse = {x:-9999, y:-9999}, t = 0;
+  var COLORS = ["#ff4d7e", "#ffb020", "#2dd4bf", "#a78bfa", "#ffffff"];
+
+  function resize(){
+    var r = card.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+  function seed(){
+    nodes = [];
+    var count = Math.max(34, Math.min(72, Math.floor(W * H / 9000)));
+    for(var i = 0; i < count; i++){
+      /* points on a sphere for a true 3D feel */
+      var theta = Math.random() * Math.PI * 2;
+      var phi = Math.acos(2 * Math.random() - 1);
+      var rad = 0.72 + Math.random() * 0.28;
+      nodes.push({
+        x: rad * Math.sin(phi) * Math.cos(theta),
+        y: rad * Math.cos(phi) * 0.82,
+        z: rad * Math.sin(phi) * Math.sin(theta),
+        c: COLORS[i % COLORS.length],
+        s: 1.4 + Math.random() * 2.2
+      });
+    }
+  }
+  function frame(){
+    t += 0.0035;
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.40;
+    var cosT = Math.cos(t), sinT = Math.sin(t);
+    var tilt = 0.42, cosX = Math.cos(tilt), sinX = Math.sin(tilt);
+    var pts = nodes.map(function(n){
+      var x = n.x * cosT - n.z * sinT;
+      var z = n.x * sinT + n.z * cosT;
+      var y = n.y * cosX - z * sinX;
+      z = n.y * sinX + z * cosX;
+      var scale = 1.6 / (1.6 + z * 0.55);
+      return { x: cx + x * R * scale, y: cy + y * R * scale, z: z, scale: scale, c: n.c, s: n.s };
+    });
+    /* links */
+    for(var i = 0; i < pts.length; i++){
+      for(var j = i + 1; j < pts.length; j++){
+        var dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if(d < R * 0.42){
+          ctx.strokeStyle = "rgba(255,255,255," + (0.16 * (1 - d / (R * 0.42))) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+        }
+      }
+    }
+    /* mouse links */
+    pts.forEach(function(p){
+      var dx = p.x - mouse.x, dy = p.y - mouse.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if(d < 150){
+        ctx.strokeStyle = "rgba(255,176,32," + (0.55 * (1 - d / 150)) + ")";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    });
+    /* nodes, far to near */
+    pts.sort(function(a, b){ return b.z - a.z; });
+    pts.forEach(function(p){
+      var alpha = 0.35 + 0.65 * p.scale - 0.25;
+      ctx.globalAlpha = Math.max(0.15, Math.min(1, alpha));
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.s * p.scale, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  card.addEventListener("pointermove", function(e){
+    var r = card.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+    if(!reduced){
+      var rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+      var ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+      card.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+    }
+  });
+  card.addEventListener("pointerleave", function(){
+    mouse.x = -9999; mouse.y = -9999;
+    card.style.transform = "";
+  });
+  window.addEventListener("resize", resize);
+  resize();
+  frame();
+})();
+</script>
+</body>
+</html>
