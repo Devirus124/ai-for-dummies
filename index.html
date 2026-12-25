@@ -663,6 +663,21 @@ html,body{overflow-x:clip}
   <p class="lede" id="glossEmpty" hidden>No match. Try a shorter word — even dummies keep it simple.</p>
 </section>
 
+<section class="wrap" id="certificate" aria-labelledby="cert-h">
+  <p class="eyebrow">Finish &amp; celebrate</p>
+  <h2 id="cert-h">Certificate of completion</h2>
+  <p class="lede">Complete all 18 lessons, enter your name exactly as you want it to appear, then generate your AI For Dummies certificate and download it as a PNG.</p>
+  <div class="panel" style="margin-top:26px">
+    <div class="field"><label for="certName">Your full name</label>
+      <input id="certName" type="text" placeholder="e.g. Adaeze Okafor" autocomplete="name" maxlength="60"></div>
+    <button class="btn" id="certBtn" type="button">Generate my certificate</button>
+    <p class="feedback" id="certMsg" role="status"></p>
+    <canvas id="certCanvas" width="1200" height="850" hidden style="width:100%;height:auto;border:2px solid var(--border);border-radius:16px;margin-top:14px"></canvas>
+    <p style="margin-top:14px"><a class="btn" id="certDownload" href="#" download="ai-for-dummies-certificate.png" hidden>Download certificate (PNG)</a></p>
+    <p style="color:var(--muted);line-height:1.6;margin-top:14px"><b>Please note:</b> this downloadable / GitHub Pages copy is a static site, so it cannot server-verify your completion or store your progress in an account. The certificate is generated on your device from the lessons marked complete in this visit. For an account-based, server-verified certificate, use the signed-in AI For Dummies course.</p>
+  </div>
+</section>
+
 <section class="wrap" aria-labelledby="faq-h">
   <h2 id="faq-h">Quick answers</h2>
   <div class="faq">
@@ -685,6 +700,10 @@ html,body{overflow-x:clip}
     <details>
       <summary>How long does the whole academy take?</summary>
       <p>About an hour of reading in total, in three-minute lessons. Twenty minutes a day finishes it inside a week — with the quiz and cases included.</p>
+    </details>
+    <details>
+      <summary>Do I get a certificate?</summary>
+      <p>Yes. Complete all 18 lessons, then use the Certificate of completion section above to generate and download your certificate. On this static copy it is generated on your device and is not server-verified; the signed-in course keeps account progress.</p>
     </details>
   </div>
 </section>
@@ -1575,6 +1594,42 @@ Array.prototype.forEach.call(document.querySelectorAll('.js-start'), function(b)
   window.addEventListener("resize", resize);
   resize();
   frame();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('certBtn'); if(!btn) return;
+  btn.addEventListener('click',function(){
+    var name=(document.getElementById('certName').value||'').trim();
+    var msg=document.getElementById('certMsg');
+    var prog=(document.getElementById('progressText')||{}).textContent||'';
+    var m=prog.match(/(\d+)\s+of\s+(\d+)/);
+    var done=m?parseInt(m[1],10):0, total=m?parseInt(m[2],10):18;
+    if(!name){msg.textContent='Please enter your full name first.';return;}
+    if(done<total){msg.textContent='You have completed '+done+' of '+total+' lessons in this visit. Finish all '+total+' lessons, then generate your certificate.';return;}
+    var c=document.getElementById('certCanvas'),x=c.getContext('2d');
+    x.fillStyle='#fff8e7';x.fillRect(0,0,1200,850);
+    x.strokeStyle='#171410';x.lineWidth=10;x.strokeRect(35,35,1130,780);
+    x.strokeStyle='#c63252';x.lineWidth=4;x.strokeRect(60,60,1080,730);
+    x.textAlign='center';x.fillStyle='#171410';
+    x.font='700 34px Georgia,serif';x.fillText('AI FOR DUMMIES',600,155);
+    x.font='400 30px Georgia,serif';x.fillText('Certificate of Completion',600,220);
+    x.font='400 26px Georgia,serif';x.fillText('This is to certify that',600,300);
+    x.font='700 58px Georgia,serif';
+    var fs=58; while(x.measureText(name).width>980 && fs>28){fs-=4;x.font='700 '+fs+'px Georgia,serif';}
+    x.fillText(name,600,385);
+    x.font='400 28px Georgia,serif';
+    x.fillText('has completed all 18 lessons of AI For Dummies',600,465);
+    x.fillText('Learn AI from zero. No headache.',600,515);
+    var d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    x.font='400 24px Georgia,serif';x.fillText(d,600,610);
+    x.font='700 26px Georgia,serif';x.fillText('Elijah Otor',600,690);
+    x.font='400 22px Georgia,serif';x.fillText('Founder, CreatorAI Hub',600,725);
+    c.hidden=false;
+    var a=document.getElementById('certDownload');
+    a.href=c.toDataURL('image/png');a.hidden=false;
+    msg.textContent='Congratulations, '+name+'! Your certificate is ready to download.';
+  });
 })();
 </script>
 </body>
